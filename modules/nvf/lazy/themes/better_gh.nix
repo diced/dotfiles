@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 let
-  commit = "6ccb59e23f1813f12a3bd31d42f4211634a095c2";
+  commit = "92158703f577b9c3264cf276451a13dee36972f2";
   package = pkgs.vimUtils.buildVimPlugin {
     pname = "better_gh-nvim";
     version = commit;
@@ -9,7 +9,7 @@ let
       owner = "diced";
       repo = "better_gh.nvim";
       rev = commit;
-      sha256 = "sha256-RJYQ/2b4CYjymEVj3dhbtYxxBKex4/IIs4NFc3TRVcQ=";
+      sha256 = "sha256-fM1Q7qP2af/mxSVRt8kwRq0V+dUYYiF+NDckuKY0nh8=";
     };
   };
   # package = pkgs.vimUtils.buildVimPlugin {

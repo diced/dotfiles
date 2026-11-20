@@ -17,12 +17,6 @@ in
               icons_enabled = true,
             }
           ''
-          ''
-            {
-              "",
-              draw_empty = true,
-            }
-          ''
         ];
 
         lualine_b = map mkLuaInline [
@@ -31,7 +25,8 @@ in
               "filetype",
               colored = true,
               icon_only = true,
-              icon = { align = 'left' }
+              icon = { align = 'left' },
+              separator = "",
             }
           ''
           ''
@@ -39,12 +34,6 @@ in
               "filename",
               symbols = {modified = ' ', readonly = ' '},
               path = 1,
-            }
-          ''
-          ''
-            {
-              "",
-              draw_empty = true,
             }
           ''
         ];
@@ -121,12 +110,6 @@ in
         lualine_y = map mkLuaInline [
           ''
             {
-              "",
-              draw_empty = true,
-            }
-          ''
-          ''
-            {
               'searchcount',
               maxcount = 999,
               timeout = 120,
@@ -141,12 +124,6 @@ in
         ];
 
         lualine_z = map mkLuaInline [
-          ''
-            {
-              "",
-              draw_empty = true,
-            }
-          ''
           ''
             {
               "progress",
