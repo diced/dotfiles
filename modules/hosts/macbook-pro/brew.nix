@@ -13,6 +13,8 @@
       "Microsoft Word" = 462054704;
 
       "Xcode" = 497799835;
+      "Amphetamine" = 937984704;
+      "reMarkable" = 1276493162;
     };
 
     # only gui apps since installing them via nix is hit or miss with updates in-app

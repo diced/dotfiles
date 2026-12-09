@@ -24,9 +24,11 @@
       { app = "/Applications/Slack.app"; }
       { app = "/Applications/Ghostty.app"; }
       { app = "/Applications/TickTick.app"; }
-      { app = "/Applications/Obsidian.app"; }
       { app = "/System/Applications/iPhone Mirroring.app"; }
-      { app = "/Applications/Jellyfin Desktop.app"; }
+      { app = "/Applications/MPVFin.app"; }
+      # { app = "/Applications/reMarkable.app"; }
+      { app = "/Applications/ChatGPT.app"; }
+      { app = "/Applications/VMware Fusion.app"; }
     ];
 
     # persistent-others = [

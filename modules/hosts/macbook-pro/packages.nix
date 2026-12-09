@@ -48,6 +48,7 @@
     platformio
     # opencode
     unstable.codex
+    unstable.antigravity-cli
     rustup
     typst
     uv
