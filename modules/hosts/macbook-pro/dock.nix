@@ -15,7 +15,6 @@
       { app = "/System/Applications/Utilities/Activity Monitor.app"; }
       { app = "/System/Applications/Calendar.app"; }
       { app = "/Applications/Helium.app"; }
-      { app = "/Applications/Brave Browser.app"; }
       { app = "/Applications/Spotify.app"; }
       { app = "/System/Applications/Mail.app"; }
       { app = "/System/Applications/Phone.app"; }
@@ -26,7 +25,6 @@
       { app = "/Applications/TickTick.app"; }
       { app = "/System/Applications/iPhone Mirroring.app"; }
       { app = "/Applications/MPVFin.app"; }
-      # { app = "/Applications/reMarkable.app"; }
       { app = "/Applications/ChatGPT.app"; }
       { app = "/Applications/VMware Fusion.app"; }
     ];

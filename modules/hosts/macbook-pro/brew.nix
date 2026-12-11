@@ -20,8 +20,7 @@
     # only gui apps since installing them via nix is hit or miss with updates in-app
     casks = [
       # browser
-      "brave-browser"
-      # "firefox"
+      "firefox"
       "helium-browser"
 
       # social

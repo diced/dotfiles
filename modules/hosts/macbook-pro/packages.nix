@@ -52,6 +52,7 @@
     rustup
     typst
     uv
+    trivy
 
     # manipulation
     imagemagick
