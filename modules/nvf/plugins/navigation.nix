@@ -1,7 +1,0 @@
-{ ... }:
-
-{
-  imports = [
-    # ../lazy/harpoon.nix
-  ];
-}

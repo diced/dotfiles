@@ -1,0 +1,78 @@
+{
+  homebrew = {
+    enable = true;
+    onActivation = {
+      cleanup = "uninstall";
+    };
+
+    masApps = {
+      "Microsoft Excel" = 462058435;
+      "Microsoft PowerPoint" = 462062816;
+      "Microsoft Word" = 462054704;
+
+      "Xcode" = 497799835;
+      "Amphetamine" = 937984704;
+      "reMarkable" = 1276493162;
+    };
+
+    # only gui apps since installing them via nix is hit or miss with updates in-app
+    casks = [
+      # browser
+      "firefox"
+      "helium-browser"
+
+      # social
+      "discord"
+      "signal"
+      "slack"
+
+      # screen
+      "obs"
+
+      # dev
+      "jetbrains-toolbox"
+      "bruno"
+      "arduino-ide"
+      "ltspice"
+
+      # image
+      "gimp"
+      "krita"
+      "inkscape"
+      "kicad"
+      "bambu-studio"
+
+      # media
+      "spotify"
+
+      # torrent
+      "transmission"
+
+      # games
+      "roblox"
+      "steam"
+      "prismlauncher"
+      "lunar-client"
+
+      # productivity
+      "notion"
+      "obsidian"
+      "ticktick"
+      "anki"
+      "bitwarden"
+
+      # bench
+      "geekbench"
+
+      # mac/ios utils
+      "unnaturalscrollwheels" # scroll wheel fix on external mouse
+      "pearcleaner" # clean up app files
+
+      # local llms
+      "lm-studio"
+
+      # qemu
+      "utm"
+    ];
+  };
+}

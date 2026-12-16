@@ -1,5 +1,0 @@
-{ ... }:
-
-{
-  vim.clipboard.enable = true;
-}

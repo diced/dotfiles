@@ -25,6 +25,11 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
+    codex-cli-nix = {
+      url = "github:sadjow/codex-cli-nix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -44,133 +49,78 @@
   outputs =
     {
       self,
-      nix-darwin,
-      nix-homebrew,
-      home-manager,
       nixpkgs,
       nixpkgs-unstable,
+      nix-darwin,
+      home-manager,
       nvf,
-      disko,
-      arion,
-      sops,
       ...
     }@inputs:
     let
-      inherit (self) outputs;
-      user = "diced";
+      inherit (nixpkgs) lib;
+      constants = import ./lib/constants.nix;
+      hosts = import ./hosts;
+      listModules = import ./lib/listModules.nix lib;
+      importModules = directory: lib.attrValues (listModules directory);
+      profiles = listModules ./hosts/common;
 
-      mkSystemPackages =
-        systems: f:
-        builtins.listToAttrs (
-          map (system: {
-            name = system;
-            value = f system;
-          }) systems
-        );
-
-      mkNeovim =
-        system:
-        nvf.lib.neovimConfiguration {
-          pkgs = import nixpkgs-unstable {
-            inherit system;
-
-            config.allowUnfree = true;
-          };
-
-          modules = [
-            ./modules/nvf
-          ];
-        };
-
-      mkDarwinSystem =
-        host:
-        nix-darwin.lib.darwinSystem {
-          system = "aarch64-darwin";
+      forAllSystems = lib.genAttrs [
+        "aarch64-darwin"
+        "aarch64-linux"
+        "x86_64-linux"
+      ];
+      mkHost =
+        host: profile:
+        let
+          isDarwin = profile == "darwin";
+          build = if isDarwin then nix-darwin.lib.darwinSystem else lib.nixosSystem;
+          hm = if isDarwin then home-manager.darwinModules else home-manager.nixosModules;
+        in
+        build {
           specialArgs = {
             inherit
               inputs
-              outputs
+              constants
               host
-              user
+              isDarwin
+              importModules
               ;
+            inherit (constants) user;
           };
           modules = [
-            ./modules/hosts/${host}
-            home-manager.darwinModules.home-manager
-            ./modules/home/home-manager.nix
-            nix-homebrew.darwinModules.nix-homebrew
-
-            {
-              nix-homebrew = {
-                inherit user;
-
-                enable = true;
-                enableRosetta = true;
-              };
-            }
-          ];
-        };
-
-      mkNixosSystem =
-        host: system:
-        nixpkgs.lib.nixosSystem {
-          inherit system;
-          specialArgs = {
-            inherit
-              inputs
-              outputs
-              host
-              user
-              ;
-          };
-          modules = [
-            ./modules/hosts/${host}
-            home-manager.nixosModules.home-manager
-            ./modules/home/home-manager.nix
-          ];
-        };
-
-      mkNixosVPS =
-        host: system:
-        nixpkgs.lib.nixosSystem {
-          inherit system;
-          specialArgs = {
-            inherit
-              inputs
-              user
-              outputs
-              host
-              ;
-            nixosModules = "${self}/modules/nixos";
-          };
-
-          modules = [
-            ./modules/hosts/${host}
-            home-manager.nixosModules.home-manager
-            ./modules/home/home-manager.nix
-            disko.nixosModules.disko
-            arion.nixosModules.arion
-            sops.nixosModules.sops
-          ];
+            hm.home-manager
+            ./pkgs
+            profiles.base
+            profiles.${profile}
+            ./hosts/${host}
+          ]
+          ++ lib.optional (!isDarwin) profiles.linux
+          ++ importModules ./hosts/${host};
         };
     in
     {
-      formatter = mkSystemPackages [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ] (
-        system: nixpkgs.legacyPackages.${system}.nixfmt
+      darwinConfigurations = lib.mapAttrs mkHost (
+        lib.filterAttrs (_: profile: profile == "darwin") hosts
+      );
+      nixosConfigurations = lib.mapAttrs mkHost (lib.filterAttrs (_: profile: profile != "darwin") hosts);
+
+      checks = forAllSystems (
+        system:
+        lib.mapAttrs (_: host: host.system) (
+          lib.filterAttrs (_: host: host.pkgs.stdenv.hostPlatform.system == system) self.darwinConfigurations
+        )
       );
 
-      packages = mkSystemPackages [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ] (system: {
-        inherit ((mkNeovim system)) neovim;
+      formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
+      packages = forAllSystems (system: {
+        neovim =
+          (nvf.lib.neovimConfiguration {
+            pkgs = import nixpkgs-unstable {
+              inherit system;
+              config.allowUnfree = true;
+            };
+            modules = [ ./pkgs/neovim ];
+          }).neovim;
       });
-
-      # personal configs
-      darwinConfigurations."macbook-pro" = mkDarwinSystem "macbook-pro";
-      nixosConfigurations = {
-        "nixos-vm" = mkNixosSystem "nixos-vm" "aarch64-linux";
-        "nixos-hp" = mkNixosSystem "nixos-hp" "x86_64-linux";
-
-        "nixos-phx" = mkNixosVPS "nixos-phx" "aarch64-linux";
-        "nixos-sjc" = mkNixosVPS "nixos-sjc" "aarch64-linux";
-      };
     };
 }
