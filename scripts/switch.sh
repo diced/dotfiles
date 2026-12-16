@@ -38,6 +38,7 @@ flake="${NH_FLAKE:-path:$HOME/nix}"
 cmd=(nh "$target" switch "$flake" -H "$config_name" "$@")
 
 if [[ $target == os && -n ${SSH_CONNECTION:-} && -z ${TMUX:-} && -t 0 && -t 1 && $(uname -s) == Linux ]]; then
+  # shellcheck disable=SC2016
   exec tmux new-session -s switch -e "PATH=$PATH" "$BASH" -c '
     status=0
     "$@" || status=$?
