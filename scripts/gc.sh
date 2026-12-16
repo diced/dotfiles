@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 
-set -e
+set -euo pipefail
 
-sudo nix-collect-garbage --delete-old
+case "$*" in
+  "") mode=--ask ;;
+  -n|--dry) mode=--dry ;;
+  -h|--help) echo "Usage: $0 [--dry]"; exit 0 ;;
+  *) echo "Usage: $0 [--dry]" >&2; exit 1 ;;
+esac
 
-nix-collect-garbage --delete-old
+exec nh clean all --keep 3 --keep-since 30d --no-direnv "$mode"

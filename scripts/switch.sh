@@ -35,4 +35,17 @@ esac
 config_name="${CONFIG_NAME:-$(hostname -s)}"
 flake="${NH_FLAKE:-path:$HOME/nix}"
 
-exec nh "$target" switch "$flake" -H "$config_name" "$@"
+cmd=(nh "$target" switch "$flake" -H "$config_name" "$@")
+
+if [[ $target == os && -n ${SSH_CONNECTION:-} && -z ${TMUX:-} && -t 0 && -t 1 && $(uname -s) == Linux ]]; then
+  exec tmux new-session -s switch -e "PATH=$PATH" "$BASH" -c '
+    status=0
+    "$@" || status=$?
+    if [[ $(tmux display-message -p "#{session_attached}") == 0 ]]; then
+      read -r -p "Switch exited with status $status. Press Enter to close."
+    fi
+    tmux detach-client -s switch -E "echo Switch exited with status $status; exit $status"
+  ' switch "${cmd[@]/%;/\\;}"
+fi
+
+exec "${cmd[@]}"
