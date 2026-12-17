@@ -16,6 +16,7 @@
       nix-index.enable = true;
       ssh.enable = true;
       switch.enable = true;
+      codex.enable = true;
 
       terminal = {
         bash.enable = true;
@@ -34,6 +35,7 @@
     darwin = {
       dock.enable = true;
       finder.enable = true;
+      linux-builder.enable = true;
       touchid.enable = true;
     };
   };

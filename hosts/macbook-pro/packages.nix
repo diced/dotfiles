@@ -46,7 +46,6 @@
     pkg-config
     platformio
     # opencode
-    inputs.codex-cli-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
     unstable.antigravity-cli
     rustup
     typst
